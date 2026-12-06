@@ -10,7 +10,9 @@ where ant >nul 2>nul
 if %errorlevel%==0 (
     call ant compile >nul 2>&1
 ) else (
-    javac -d target/classes -encoding UTF-8 -cp "target/classes;target/dependency/*;%USERPROFILE%\.m2\repository\org\xerial\sqlite-jdbc\3.45.1.0\sqlite-jdbc-3.45.1.0.jar;%USERPROFILE%\.m2\repository\org\slf4j\slf4j-api\1.7.36\slf4j-api-1.7.36.jar" src/main/java/freshmart/K2636550_Main.java src/main/java/model/*.java src/main/java/pattern/*/*.java src/main/java/repository/*.java src/main/java/service/*.java src/main/java/view/*.java >nul 2>&1
+    dir /s /b src\*.java > sources.txt 2>nul
+    javac -d target/classes -encoding UTF-8 -cp "target/classes;target/dependency/*;%USERPROFILE%\.m2\repository\org\xerial\sqlite-jdbc\3.45.1.0\sqlite-jdbc-3.45.1.0.jar;%USERPROFILE%\.m2\repository\org\slf4j\slf4j-api\1.7.36\slf4j-api-1.7.36.jar" @sources.txt >nul 2>&1
+    if exist sources.txt del sources.txt
 )
 
 cls
