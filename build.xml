@@ -6,10 +6,13 @@
     <property name="build.dir" value="target/classes"/>
     <property name="lib.dir" value="${user.home}/.m2/repository"/>
 
-    <!-- Classpath definition referencing local repository JARs and target/dependency -->
+    <!-- Classpath definition referencing project lib directory, local repository JARs, and target/dependency -->
     <path id="classpath">
         <pathelement location="${build.dir}"/>
-        <fileset dir="target/dependency">
+        <fileset dir="lib" erroronmissing="false">
+            <include name="*.jar"/>
+        </fileset>
+        <fileset dir="target/dependency" erroronmissing="false">
             <include name="*.jar"/>
         </fileset>
         <pathelement location="${lib.dir}/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar"/>
