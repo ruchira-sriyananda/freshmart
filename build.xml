@@ -6,12 +6,9 @@
     <property name="build.dir" value="target/classes"/>
     <property name="lib.dir" value="${user.home}/.m2/repository"/>
 
-    <!-- Classpath definition referencing project lib directory, local repository JARs, and target/dependency -->
+    <!-- Classpath definition referencing local repository JARs and target/dependency -->
     <path id="classpath">
         <pathelement location="${build.dir}"/>
-        <fileset dir="lib" erroronmissing="false">
-            <include name="*.jar"/>
-        </fileset>
         <fileset dir="target/dependency" erroronmissing="false">
             <include name="*.jar"/>
         </fileset>
