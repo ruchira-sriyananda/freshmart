@@ -1,0 +1,57 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="order-state-transition-bw" name="Order Lifecycle State Diagram - B&amp;W">
+    <mxGraphModel dx="1524" dy="1158" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UA24XoYDR-Yt4J_UouKP-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="450" width="1280" x="180" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="state-initial" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="200" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="state-placed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="PLACED&#xa;(K2636550_PlacedState)" vertex="1">
+          <mxGeometry height="90" width="240" x="340" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-init" edge="1" parent="1" source="state-initial" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="state-placed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="OUT_FOR_DELIVERY&#xa;(K2636550_OutForDeliveryState)" vertex="1">
+          <mxGeometry height="90" width="280" x="720" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-delivery" edge="1" parent="1" source="state-placed" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="state-delivery">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-next1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#000000;" value="nextState()" vertex="1">
+          <mxGeometry height="30" width="100" x="570" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="state-delivered" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="DELIVERED&#xa;(K2636550_DeliveredState)" vertex="1">
+          <mxGeometry height="90" width="260" x="1140" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivery-delivered" edge="1" parent="1" source="state-delivery" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="state-delivered">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label-next2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#000000;" value="nextState()" vertex="1">
+          <mxGeometry height="30" width="100" x="1025" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="state-cancelled" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="CANCELLED&#xa;(K2636550_CancelledState)" vertex="1">
+          <mxGeometry height="90" width="280" x="720" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-cancelled" edge="1" parent="1" source="state-placed" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="state-cancelled">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-cancel" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#000000;" value="cancelState()" vertex="1">
+          <mxGeometry height="30" width="120" x="560" y="430" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

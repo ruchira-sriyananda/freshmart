@@ -1,0 +1,26 @@
+# Build and output directories
+/target/
+/out/
+/build/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Backup and temporary files
+*.bkp
+*.dtmp
+*.log
+*.tmp
+*~
+
+# Database backups and journals
+freshmart_backup.db
+*.db-journal
+*.db-wal
+
+# OS generated files
+Thumbs.db
+.DS_Store

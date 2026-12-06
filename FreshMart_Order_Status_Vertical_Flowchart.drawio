@@ -1,0 +1,37 @@
+<mxfile host="Electron" agent="FreshMart">
+  <diagram id="order-status-vertical-flowchart-formal" name="Order Lifecycle Workflow - Formal Standard">
+    <mxGraphModel dx="1054" dy="801" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="node-start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Start&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="340" x="330" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="node-placed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" value="&lt;font size=&quot;5&quot;&gt;📦&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;4&quot;&gt;&lt;b&gt;PLACED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Order confirmed successfully&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="340" x="330" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="node-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" value="&lt;font size=&quot;5&quot;&gt;🚚&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;4&quot;&gt;&lt;b&gt;OUT FOR DELIVERY&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Order dispatched to delivery partner&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="340" x="330" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="node-delivered" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" value="&lt;font size=&quot;5&quot;&gt;✅&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;4&quot;&gt;&lt;b&gt;DELIVERED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Order fulfilled &amp; completed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="340" x="330" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="node-end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;End&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="340" x="330" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="node-start" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=13;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-placed" value="Initialize">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="node-placed" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=13;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-delivery" value="Dispatch Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="node-delivery" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=13;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-delivered" value="Confirm Delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="node-delivered" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=13;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-end" value="Complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,60 @@
+<mxfile host="Electron" agent="FreshMart">
+  <diagram id="order-state-machine-bw" name="Order State Machine Diagram - Black and White">
+    <mxGraphModel dx="1524" dy="1158" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="k5ZE5geqmvkIfbL30ZR7-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="730" width="950" x="120" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="state-initial" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="580" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="state-placed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;PLACED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Initial order state&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="450" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-init" edge="1" parent="1" source="state-initial" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="state-placed" value="Order confirmed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;OUT FOR DELIVERY&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Cancellation prohibited&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="150" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="state-cancelled" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;CANCELLED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Terminal state&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="750" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-delivery" edge="1" parent="1" source="state-placed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="state-delivery" value="Dispatch order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="182.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-placed-cancelled" edge="1" parent="1" source="state-placed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="state-cancelled" value="Cancel order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="182.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="state-delivered" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;DELIVERED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Terminal state&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="150" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivery-delivered" edge="1" parent="1" source="state-delivery" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="state-delivered" value="Confirm delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state-end-left" parent="1" style="ellipse;shape=doubleEllipse;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="280" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivered-end" edge="1" parent="1" source="state-delivered" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="state-end-left">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state-end-right" parent="1" style="ellipse;shape=doubleEllipse;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="880" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cancelled-end" edge="1" parent="1" source="state-cancelled" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="state-end-right">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

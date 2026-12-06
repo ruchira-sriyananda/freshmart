@@ -1,0 +1,69 @@
+<mxfile host="Electron" agent="FreshMart">
+  <diagram id="pricing-strategy-diagram-bw" name="Dynamic Category-Based Pricing Strategy Selection">
+    <mxGraphModel dx="2181" dy="1657" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4VMga_s7Ggx7A1_j5Dhr-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="480" width="920" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="node-billing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Billing Service&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Requests category pricing policy&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="350" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node-registry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Pricing Strategy Registry&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;EnumMap strategy lookup&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="320" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-billing-to-registry" edge="1" parent="1" source="node-billing" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-registry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="node-veg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Vegetables&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Pricing Strategy&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;5% / 5%&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="70" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="node-fruits" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Fruits&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Pricing Strategy&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;5% / 5%&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="290" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="node-dairy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Dairy&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Pricing Strategy&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;8% / 8%&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="510" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="node-household" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Household&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Pricing Strategy&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;10% / 10%&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="730" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-veg" edge="1" parent="1" source="node-registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-veg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="295" />
+              <mxPoint x="165" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-to-fruits" edge="1" parent="1" source="node-registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-fruits">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="295" />
+              <mxPoint x="385" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-to-dairy" edge="1" parent="1" source="node-registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-dairy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="295" />
+              <mxPoint x="605" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-to-household" edge="1" parent="1" source="node-registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-household">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="295" />
+              <mxPoint x="825" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-rates" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=0;fontColor=#000000;" value="Discount rate / Tax rate" vertex="1">
+          <mxGeometry height="30" width="280" x="360" y="445" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

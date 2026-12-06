@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" agent="FreshMart">
+  <diagram id="order-cancellation-flowchart-bw" name="Order Cancellation Flowchart - Formal Black and White">
+    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Boundary Container -->
+        <mxCell id="container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="780" height="740" as="geometry" />
+        </mxCell>
+
+        <!-- Diagram Title Banner -->
+        <mxCell id="title" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Figure: Order Cancellation &amp; Inventory Restoration Workflow&lt;/b&gt;&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="150" y="65" width="600" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Start Node -->
+        <mxCell id="node-start" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Start&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="125" width="360" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="node-step1" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Receive Order Cancellation Request&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Triggered by customer or system&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="220" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="node-step2" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Validate Order State (PLACED)&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Ensure order is eligible for cancellation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="315" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="node-step3" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Update State to CANCELLED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Transition order status to terminal cancelled&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="410" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="node-step4" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Restore Inventory Quantities&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Inventory quantities restored once&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="505" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="node-step5" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Generate Cancellation Notification&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Cancellation notification generated &amp; persisted&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="600" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- End Node -->
+        <mxCell id="node-end" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;End&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="695" width="360" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Sequential Flow Edges -->
+        <mxCell id="edge-1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-start" target="node-step1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-step1" target="node-step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-step2" target="node-step3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-step3" target="node-step4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-step4" target="node-step5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-step5" target="node-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,99 @@
+<mxfile host="Electron" agent="FreshMart">
+  <diagram id="order-builder-flowchart-bw" name="Order Builder Flowchart - Black and White">
+    <mxGraphModel dx="2181" dy="1657" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hPmlTqAQmtJPVQJZ0JcA-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="1220" width="750" x="180" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="node-start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Start" vertex="1">
+          <mxGeometry height="50" width="340" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Collect Customer Order Information" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Validate Products and Minimum Order Values" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Calculate Final Payable Amount" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Initialise Order Builder" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Assign Order Attributes Using Method Chaining" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Invoke build() Method" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="node-decision" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Order Attributes&#xa;Valid?" vertex="1">
+          <mxGeometry height="110" width="400" x="220" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="node-error" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Throw&#xa;IllegalState&#xa;Exception" vertex="1">
+          <mxGeometry height="75" width="220" x="680" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Construct Order Object" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Return Completed Order" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="955" as="geometry" />
+        </mxCell>
+        <mxCell id="node-step9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="Continue Order Processing" vertex="1">
+          <mxGeometry height="55" width="340" x="250" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="node-end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontStyle=1;strokeWidth=2;" value="End" vertex="1">
+          <mxGeometry height="50" width="340" x="250" y="1145" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="node-start" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="node-step1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="node-step2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="node-step3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" edge="1" parent="1" source="node-step4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" edge="1" parent="1" source="node-step5" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" edge="1" parent="1" source="node-step6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-yes" edge="1" parent="1" source="node-decision" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-step7" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-no" edge="1" parent="1" source="node-decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;fontSize=14;fontStyle=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="node-error" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" edge="1" parent="1" source="node-step7" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" edge="1" parent="1" source="node-step8" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-step9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" edge="1" parent="1" source="node-step9" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" target="node-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-error-to-end" edge="1" parent="1" source="node-error" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="node-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="1170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

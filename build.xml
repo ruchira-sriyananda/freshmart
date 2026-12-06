@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="FreshMart" default="run" basedir=".">
+
+    <!-- Properties -->
+    <property name="src.dir" value="src/main/java"/>
+    <property name="build.dir" value="target/classes"/>
+    <property name="lib.dir" value="${user.home}/.m2/repository"/>
+
+    <!-- Classpath definition referencing local repository JARs and target/dependency -->
+    <path id="classpath">
+        <pathelement location="${build.dir}"/>
+        <fileset dir="target/dependency">
+            <include name="*.jar"/>
+        </fileset>
+        <pathelement location="${lib.dir}/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar"/>
+        <pathelement location="${lib.dir}/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"/>
+    </path>
+
+    <!-- Clean Target -->
+    <target name="clean" description="Clean build directories">
+        <delete dir="${build.dir}"/>
+        <echo message="Cleaned build directory."/>
+    </target>
+
+    <!-- Compile Target -->
+    <target name="compile" description="Compile Java source files">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false" encoding="UTF-8" source="17" target="17">
+            <classpath refid="classpath"/>
+        </javac>
+        <echo message="Compilation completed successfully."/>
+    </target>
+
+    <!-- Run Target -->
+    <target name="run" depends="compile" description="Run FreshMart CLI application">
+        <java classname="freshmart.K2636550_Main" fork="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+</project>

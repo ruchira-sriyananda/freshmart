@@ -1,0 +1,52 @@
+<mxfile host="Electron" agent="FreshMart">
+  <diagram id="notification-events-diagram-bw" name="Notification Events Associated with Order Lifecycle">
+    <mxGraphModel dx="1054" dy="801" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KCnXlbd3XxqooTQ1PWgR-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="490" width="750" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="node-placed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=5;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;PLACED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Order confirmation&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="310" x="75" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="node-out-for-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=5;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;OUT FOR DELIVERY&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Delivery dispatched&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="310" x="75" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="node-delivered" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=5;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;DELIVERED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Delivery completed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="310" x="75" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="node-notif-placed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=8;" value="&lt;font size=&quot;3&quot;&gt;Customer Notification&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;2&quot;&gt;Order status message&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="475" y="87.5" as="geometry" />
+        </mxCell>
+        <mxCell id="node-cancelled" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=8;" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;CANCELLED&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Cancellation notification&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="475" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="node-notif-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=8;" value="&lt;font size=&quot;3&quot;&gt;Customer Notification&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;2&quot;&gt;Order status message&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="475" y="262.5" as="geometry" />
+        </mxCell>
+        <mxCell id="node-notif-delivered" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=8;" value="&lt;font size=&quot;3&quot;&gt;Customer Notification&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;2&quot;&gt;Order status message&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="475" y="437.5" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-to-delivery" edge="1" parent="1" source="node-placed" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-out-for-delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivery-to-delivered" edge="1" parent="1" source="node-out-for-delivery" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node-delivered">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-notif" edge="1" parent="1" source="node-placed" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="node-notif-placed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-placed-to-cancelled" edge="1" parent="1" source="node-placed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="node-cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivery-notif" edge="1" parent="1" source="node-out-for-delivery" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="node-notif-delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-delivered-notif" edge="1" parent="1" source="node-delivered" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="node-notif-delivered">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

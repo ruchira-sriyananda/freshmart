@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" agent="FreshMart">
+  <diagram id="order-status-transition-workflow-bw" name="Order Status Transition Workflow - Black and White">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Node 1: Order Status Transition -->
+        <mxCell id="node-1" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Order Status Transition&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;State Pattern&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="50" width="480" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 2: Order Context -->
+        <mxCell id="node-2" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Order Context&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Updates current state and status&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="170" width="480" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 3: Customer Observer -->
+        <mxCell id="node-3" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Customer Observer&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Receives order status update&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="290" width="480" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 4: Notification Repository -->
+        <mxCell id="node-4" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Notification Repository&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Persists customer notification&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="410" width="480" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 5: Customer Notification Interface -->
+        <mxCell id="node-5" value="&lt;font size=&quot;4&quot;&gt;&lt;b&gt;Customer Notification Interface&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font size=&quot;3&quot;&gt;Displays stored notification history&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="530" width="480" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Sequential Edges -->
+        <mxCell id="edge-1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-1" target="node-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-2" target="node-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-3" target="node-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node-4" target="node-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
