@@ -48,7 +48,6 @@ Open Command Prompt or PowerShell and run:
    ```
 2. **Run the Application:**
 
-   > [!TIP]
    > 🚀 **Super Easy Way to Run:** Simply **double-click the `run.bat` file** inside your `freshmart` folder! It automatically compiles and launches the application cleanly using your installed Java JDK (no Apache Ant setup required).
 
 ---
