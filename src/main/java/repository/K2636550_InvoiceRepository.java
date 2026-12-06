@@ -5,9 +5,10 @@ import model.K2636550_Invoice;
 import java.sql.*;
 import java.util.Optional;
 
-// Handles database persistence and retrieval for billing invoices.
+// Handles database persistence and retrieval for billing invoices
 public class K2636550_InvoiceRepository {
 
+    // Saves an invoice to the database using an active transaction connection
     public void saveInvoice(Connection conn, int orderId, String customerName, String customerNic, String customerPhone, String customerEmail, String customerAddress, String deliveryDate, String billDetails, double finalAmount) throws SQLException {
         String sql = "INSERT INTO invoices (order_id, customer_name, customer_nic, customer_phone, customer_email, customer_address, delivery_date, bill_details, final_amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -24,6 +25,7 @@ public class K2636550_InvoiceRepository {
         }
     }
 
+    // Saves an invoice to the database using a standalone connection
     public void saveInvoice(int orderId, String customerName, String customerNic, String customerPhone, String customerEmail, String customerAddress, String deliveryDate, String billDetails, double finalAmount) {
         try (Connection conn = K2636550_DatabaseConnection.getConnection()) {
             saveInvoice(conn, orderId, customerName, customerNic, customerPhone, customerEmail, customerAddress, deliveryDate, billDetails, finalAmount);
@@ -31,6 +33,7 @@ public class K2636550_InvoiceRepository {
         }
     }
 
+    // Retrieves a stored invoice by associated order ID
     public Optional<K2636550_Invoice> findByOrderId(int orderId) {
         String sql = "SELECT * FROM invoices WHERE order_id = ?";
         try (Connection conn = K2636550_DatabaseConnection.getConnection();

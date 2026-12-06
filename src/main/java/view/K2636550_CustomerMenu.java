@@ -64,6 +64,7 @@ public class K2636550_CustomerMenu {
         }
     }
 
+    // Manages customer catalog browsing, cumulative cart management, and order checkout
     private void browseAndOrder() {
         List<K2636550_Product> allProducts = productService.getAllProducts();
         if (allProducts.isEmpty()) {
@@ -261,6 +262,7 @@ public class K2636550_CustomerMenu {
         }
     }
 
+    // Displays order history and detailed invoice views for the logged-in customer
     private void viewMyOrders() {
         while (true) {
             K2636550_ConsoleTheme.printSectionHeader("MY ORDERS & INVOICES");
@@ -412,6 +414,7 @@ public class K2636550_CustomerMenu {
         }
     }
 
+    // Prompts customer to cancel an order in PLACED status
     private void cancelOrder() {
         viewMyOrders();
         K2636550_ConsoleTheme.printSectionHeader("CANCEL ORDER");
@@ -428,6 +431,7 @@ public class K2636550_CustomerMenu {
         }
     }
 
+    // Displays real-time order status notifications received by the customer
     private void viewNotifications() {
         int width = 60;
         String line = "=".repeat(width);
@@ -610,6 +614,7 @@ public class K2636550_CustomerMenu {
         return str;
     }
 
+    // Prompts customer to update profile details and account password
     private void updateCustomerProfile() {
         K2636550_ConsoleTheme.printSectionHeader("UPDATE CUSTOMER PROFILE & CREDENTIALS");
         System.out.println("Current Username: " + customer.getUsername());

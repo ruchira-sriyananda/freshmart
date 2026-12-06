@@ -9,9 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// Handles database operations for grocery products, inventory catalog, stock, and unit tracking.
+// Handles database CRUD operations for grocery products, inventory catalog, stock, and unit tracking
 public class K2636550_ProductRepository {
 
+    // Retrieves all products from the database catalog table
     public List<K2636550_Product> findAll() {
         List<K2636550_Product> products = new ArrayList<>();
         String sql = "SELECT * FROM products";
@@ -27,6 +28,7 @@ public class K2636550_ProductRepository {
         return products;
     }
 
+    // Finds a specific product by its unique database ID
     public Optional<K2636550_Product> findById(int id) {
         String sql = "SELECT * FROM products WHERE id = ?";
         try (Connection conn = K2636550_DatabaseConnection.getConnection();
@@ -42,10 +44,12 @@ public class K2636550_ProductRepository {
         return Optional.empty();
     }
 
+    // Inserts a new product into inventory with price/stock validation and stock status evaluation
     public boolean addProduct(String name, K2636550_ProductCategory category, double price, double stock, String unit) {
         if (price <= 0 || stock < 0 || name == null || name.trim().isEmpty()) {
             return false;
         }
+        // Determine stock status based on quantity (OUT_OF_STOCK, LOW_STOCK, IN_STOCK)
         K2636550_StockStatus status = stock <= 0 ? K2636550_StockStatus.OUT_OF_STOCK : (stock <= 5 ? K2636550_StockStatus.LOW_STOCK : K2636550_StockStatus.IN_STOCK);
         String sql = "INSERT INTO products (name, category, price, stock, unit, stock_status) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = K2636550_DatabaseConnection.getConnection();
@@ -63,6 +67,7 @@ public class K2636550_ProductRepository {
         }
     }
 
+    // Updates product stock using an existing connection (used during order transactions)
     public boolean updateStock(Connection conn, int productId, double newStock) throws SQLException {
         if (newStock < 0) {
             return false;
@@ -77,6 +82,7 @@ public class K2636550_ProductRepository {
         }
     }
 
+    // Updates product stock using a standalone connection
     public boolean updateStock(int productId, double newStock) {
         try (Connection conn = K2636550_DatabaseConnection.getConnection()) {
             return updateStock(conn, productId, newStock);
@@ -85,6 +91,7 @@ public class K2636550_ProductRepository {
         }
     }
 
+    // Updates existing product details (name, category, price, stock, unit) in database
     public boolean updateProduct(int productId, String name, K2636550_ProductCategory category, double price, double stock, String unit) {
         if (price <= 0 || stock < 0 || name == null || name.trim().isEmpty()) {
             return false;
@@ -107,6 +114,7 @@ public class K2636550_ProductRepository {
         }
     }
 
+    // Deletes a product from the inventory catalog by its ID
     public boolean deleteProduct(int productId) {
         String sql = "DELETE FROM products WHERE id = ?";
         try (Connection conn = K2636550_DatabaseConnection.getConnection();
@@ -119,6 +127,7 @@ public class K2636550_ProductRepository {
         }
     }
 
+    // Helper method to map SQL ResultSet row data to a Product model object
     private K2636550_Product mapResultSetToProduct(ResultSet rs) throws SQLException {
         int id = rs.getInt("id");
         String name = rs.getString("name");

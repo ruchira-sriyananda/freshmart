@@ -10,9 +10,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// Handles database persistence and retrieval for customer orders and order items.
+// Handles database persistence and retrieval for customer orders and order items
 public class K2636550_OrderRepository {
 
+    // Saves an order and its items in database using an active transaction connection
     public int saveOrder(Connection conn, K2636550_Order order) throws SQLException {
         String orderSql = "INSERT INTO orders (customer_id, total_amount, delivery_date, delivery_slot, status) VALUES (?, ?, ?, ?, ?)";
         String itemSql = "INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -49,6 +50,7 @@ public class K2636550_OrderRepository {
         }
     }
 
+    // Saves an order with automatic transaction management and rollback handling
     public int saveOrder(K2636550_Order order) {
         try (Connection conn = K2636550_DatabaseConnection.getConnection()) {
             conn.setAutoCommit(false);
@@ -65,6 +67,7 @@ public class K2636550_OrderRepository {
         }
     }
 
+    // Retrieves all orders belonging to a specific customer ID
     public List<K2636550_Order> findByCustomerId(int customerId) {
         List<K2636550_Order> orders = new ArrayList<>();
         String sql = "SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC";
@@ -80,6 +83,7 @@ public class K2636550_OrderRepository {
         return orders;
     }
 
+    // Retrieves all customer orders for administrator review
     public List<K2636550_Order> findAll() {
         List<K2636550_Order> orders = new ArrayList<>();
         String sql = "SELECT * FROM orders ORDER BY created_at DESC";
@@ -94,6 +98,7 @@ public class K2636550_OrderRepository {
         return orders;
     }
 
+    // Finds a specific order by its unique ID
     public Optional<K2636550_Order> findById(int orderId) {
         String sql = "SELECT * FROM orders WHERE id = ?";
         try (Connection conn = K2636550_DatabaseConnection.getConnection();
@@ -108,6 +113,7 @@ public class K2636550_OrderRepository {
         return Optional.empty();
     }
 
+    // Updates order status using an active transaction connection
     public boolean updateOrderStatus(Connection conn, int orderId, K2636550_OrderStatus status) throws SQLException {
         String sql = "UPDATE orders SET status = ? WHERE id = ?";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -117,6 +123,7 @@ public class K2636550_OrderRepository {
         }
     }
 
+    // Updates order status using a standalone connection
     public boolean updateOrderStatus(int orderId, K2636550_OrderStatus status) {
         try (Connection conn = K2636550_DatabaseConnection.getConnection()) {
             return updateOrderStatus(conn, orderId, status);
@@ -125,6 +132,7 @@ public class K2636550_OrderRepository {
         }
     }
 
+    // Maps a database ResultSet row to an Order object with associated OrderItem children
     private K2636550_Order mapResultSetToOrder(Connection conn, ResultSet rs) throws SQLException {
         int id = rs.getInt("id");
         int customerId = rs.getInt("customer_id");

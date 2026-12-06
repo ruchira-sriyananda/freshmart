@@ -12,7 +12,7 @@ import pattern.state.K2636550_PlacedState;
 import java.util.ArrayList;
 import java.util.List;
 
-// Represents a customer order implementing OrderSubject (Observer Pattern) and State Pattern for order lifecycle.
+// Represents a customer order implementing OrderSubject (Observer Pattern) and State Pattern for order lifecycle management
 public class K2636550_Order implements K2636550_OrderSubject {
     private int id;
     private int customerId;
@@ -26,7 +26,7 @@ public class K2636550_Order implements K2636550_OrderSubject {
 
     private final List<K2636550_OrderObserver> observers = new ArrayList<>();
 
-    // Constructor for newly created orders
+    // Constructor for creating new customer orders
     public K2636550_Order(int customerId, List<K2636550_OrderItem> items, double totalAmount, String deliveryDate, K2636550_DeliveryTimeSlot deliverySlot, K2636550_OrderStatus status) {
         this.customerId = customerId;
         this.items = items;
@@ -38,7 +38,7 @@ public class K2636550_Order implements K2636550_OrderSubject {
         registerObserver(new K2636550_CustomerObserver(customerId));
     }
 
-    // Constructor for DB retrieved orders
+    // Constructor for constructing orders retrieved from database
     public K2636550_Order(int id, int customerId, List<K2636550_OrderItem> items, double totalAmount, String deliveryDate, K2636550_DeliveryTimeSlot deliverySlot, K2636550_OrderStatus status, String createdAt) {
         this.id = id;
         this.customerId = customerId;
@@ -52,6 +52,7 @@ public class K2636550_Order implements K2636550_OrderSubject {
         registerObserver(new K2636550_CustomerObserver(customerId));
     }
 
+    // Maps order status enum to State pattern concrete state instance
     private void setStateBasedOnStatus(K2636550_OrderStatus status) {
         switch (status) {
             case PLACED -> this.currentState = new K2636550_PlacedState();
@@ -61,6 +62,7 @@ public class K2636550_Order implements K2636550_OrderSubject {
         }
     }
 
+    // Getter and setter methods for order fields
     public void setId(int id) { this.id = id; }
     public int getId() { return id; }
     public int getCustomerId() { return customerId; }
@@ -72,29 +74,34 @@ public class K2636550_Order implements K2636550_OrderSubject {
     public K2636550_OrderState getCurrentState() { return currentState; }
     public String getCreatedAt() { return createdAt; }
 
+    // Updates order status and notifies registered observers of status change
     public void setStatus(K2636550_OrderStatus status) {
         this.status = status;
         setStateBasedOnStatus(status);
         notifyObservers();
     }
 
+    // Sets concrete state directly and updates status enum
     public void setState(K2636550_OrderState state) {
         this.currentState = state;
         this.status = state.getStatus();
     }
 
+    // Advances order to its next state using State Pattern
     public void nextState() {
         if (currentState != null) {
             currentState.nextState(this);
         }
     }
 
+    // Cancels order state using State Pattern
     public void cancelState() {
         if (currentState != null) {
             currentState.cancelState(this);
         }
     }
 
+    // Registers a new observer to receive order status updates
     @Override
     public void registerObserver(K2636550_OrderObserver observer) {
         if (!observers.contains(observer)) {
@@ -102,11 +109,13 @@ public class K2636550_Order implements K2636550_OrderSubject {
         }
     }
 
+    // Removes a registered observer
     @Override
     public void removeObserver(K2636550_OrderObserver observer) {
         observers.remove(observer);
     }
 
+    // Notifies all registered observers of order status modifications
     @Override
     public void notifyObservers() {
         for (K2636550_OrderObserver observer : observers) {
@@ -114,6 +123,7 @@ public class K2636550_Order implements K2636550_OrderSubject {
         }
     }
 
+    // Returns list of attached order observers
     public List<K2636550_OrderObserver> getObservers() {
         return observers;
     }

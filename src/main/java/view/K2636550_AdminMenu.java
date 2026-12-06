@@ -68,6 +68,7 @@ public class K2636550_AdminMenu {
         }
     }
 
+    // Displays inventory products with category filtering and stock status badges
     private void viewProducts() {
         K2636550_ConsoleTheme.printSectionHeader("INVENTORY PRODUCTS");
         System.out.println("Filter View: [1] All Products | [2] Vegetables | [3] Fruits | [4] Dairy | [5] Household");
@@ -102,6 +103,7 @@ public class K2636550_AdminMenu {
         }
     }
 
+    // Prompts admin to add a new product to inventory catalog
     private void addProduct() {
         K2636550_ConsoleTheme.printSectionHeader("ADD NEW PRODUCT");
         String name = K2636550_InputValidator.getValidString(scanner, "Product Name: ");
@@ -138,6 +140,7 @@ public class K2636550_AdminMenu {
         }
     }
 
+    // Prompts admin to update product details and stock quantities
     private void updateProductDetails() {
         viewProducts();
         K2636550_ConsoleTheme.printSectionHeader("UPDATE PRODUCT DETAILS");
@@ -235,6 +238,7 @@ public class K2636550_AdminMenu {
         }
     }
 
+    // Prompts admin to remove a product from inventory catalog
     private void removeProduct() {
         viewProducts();
         K2636550_ConsoleTheme.printSectionHeader("REMOVE PRODUCT");

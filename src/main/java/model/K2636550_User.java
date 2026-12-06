@@ -1,6 +1,6 @@
 package model;
 
-// Abstract base user entity containing shared account attributes, NIC, and delivery address.
+// Abstract base class representing system users with shared credentials and profile details
 public abstract class K2636550_User {
     protected int id;
     protected String username;
@@ -12,6 +12,7 @@ public abstract class K2636550_User {
     protected String deliveryAddress = "";
     protected K2636550_UserRole role;
 
+    // Constructor initializing shared user attributes
     public K2636550_User(int id, String username, String password, String name, String email, String phone, K2636550_UserRole role) {
         this.id = id;
         this.username = username;
@@ -22,6 +23,7 @@ public abstract class K2636550_User {
         this.role = role;
     }
 
+    // Getter methods for user attributes
     public int getId() { return id; }
     public String getUsername() { return username; }
     public String getPassword() { return password; }
@@ -32,6 +34,7 @@ public abstract class K2636550_User {
     public String getDeliveryAddress() { return deliveryAddress; }
     public K2636550_UserRole getRole() { return role; }
 
+    // Setter methods for user profile updates
     public void setUsername(String username) { this.username = username; }
     public void setPassword(String password) { this.password = password; }
     public void setName(String name) { this.name = name; }
@@ -40,5 +43,6 @@ public abstract class K2636550_User {
     public void setNic(String nic) { this.nic = nic; }
     public void setDeliveryAddress(String deliveryAddress) { this.deliveryAddress = deliveryAddress; }
 
+    // Abstract method to display role-specific menu
     public abstract void displayRoleMenu();
 }

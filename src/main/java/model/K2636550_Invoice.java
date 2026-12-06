@@ -1,6 +1,6 @@
 package model;
 
-// Represents a generated billing invoice for an order with immutable historical snapshot attributes.
+// Represents a generated billing invoice for an order with customer and billing details
 public class K2636550_Invoice {
     private int id;
     private int orderId;
@@ -14,6 +14,7 @@ public class K2636550_Invoice {
     private double finalAmount;
     private String generatedAt;
 
+    // Constructor initializing complete invoice details
     public K2636550_Invoice(int id, int orderId, String customerName, String customerNic, String customerPhone, String customerEmail, String customerAddress, String deliveryDate, String billDetails, double finalAmount, String generatedAt) {
         this.id = id;
         this.orderId = orderId;
@@ -28,6 +29,7 @@ public class K2636550_Invoice {
         this.generatedAt = generatedAt;
     }
 
+    // Getter methods for invoice properties
     public int getId() { return id; }
     public int getOrderId() { return orderId; }
     public String getCustomerName() { return customerName; }
