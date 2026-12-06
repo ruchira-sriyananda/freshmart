@@ -9,7 +9,6 @@
 2. [Installation & Setup Guide](#-installation--setup-guide)
 3. [Application User Guide & Walkthrough](#-application-user-guide--walkthrough)
 4. [System Login Credentials](#-system-login-credentials)
-5. [Software Design Patterns Architecture](#-software-design-patterns-architecture)
 
 ---
 
@@ -72,12 +71,3 @@ Open **PowerShell** and run the following commands:
   - Username: `saman`, Password: `saman123`
   - Username: `nimal`, Password: `nimal123`
   - Username: `priya`, Password: `priya123`
-
----
-
-## 📐 Software Design Patterns Architecture
-1. **Builder Pattern (`K2636550_OrderBuilder`):** Simplifies complex `Order` construction.
-2. **Decorator Pattern (`K2636550_BillDecorator`):** Dynamically applies taxes, delivery fees, and category discounts.
-3. **Observer Pattern (`K2636550_CustomerObserver`):** Notifies customers upon order status modifications.
-4. **State Pattern (`K2636550_OrderState`):** Manages valid lifecycle state transitions.
-5. **Strategy Pattern (`K2636550_PricingStrategy`):** Implements dynamic category pricing and discounts.
