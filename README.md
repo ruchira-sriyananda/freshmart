@@ -61,7 +61,9 @@ Open **PowerShell** and run the following commands:
    cd FreshMart
    ```
 2. **Run the Application:**
-   Simply **double-click the `run.bat` file** inside the `FreshMart` folder. It will automatically compile and launch the application with a clean, NetBeans-like terminal interface.
+
+   > [!TIP]
+   > 🚀 **Super Easy Way to Run:** Just **double-click the `run.bat` file** inside your `FreshMart` folder! It automatically compiles and launches the application instantly with a clean terminal interface.
 
 ---
 
