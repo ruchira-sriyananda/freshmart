@@ -259,16 +259,28 @@ public class K2636550_AdminMenu {
             return;
         }
         System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN +
-                String.format("%-10s | %-12s | %-15s | %-18s | %-25s | %-15s | %-19s", "Order ID", "Customer ID", "Total (LKR)", "Delivery Date", "Delivery Slot", "Status", "Created At") +
+                String.format("%-10s | %-12s | %-15s | %-18s | %-25s | %-20s | %-19s",
+                        "Order ID", "Customer ID", "Total (LKR)", "Delivery Date", "Delivery Slot", "Status", "Created At") +
                 K2636550_ConsoleTheme.RESET);
-        System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + "--------------------------------------------------------------------------------------------------------------------------------------------------" + K2636550_ConsoleTheme.RESET);
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + "--------------------------------------------------------------------------------------------------------------------------------------------------------------" + K2636550_ConsoleTheme.RESET);
 
         for (K2636550_Order o : orders) {
-            String statusBadge = K2636550_ConsoleTheme.formatOrderStatus(o.getStatus().name());
+            String orderIdStr = "#" + o.getId();
+            String custIdStr = "Cust-" + o.getCustomerId();
             String totalStr = String.format("%.2f LKR", o.getTotalAmount());
+            String paddedTotal = K2636550_ConsoleTheme.padRightVisible(totalStr, 15);
+            String coloredPaddedTotal = K2636550_ConsoleTheme.BRIGHT_GREEN + paddedTotal + K2636550_ConsoleTheme.RESET;
+
+            String dateStr = o.getDeliveryDate() != null ? o.getDeliveryDate() : "N/A";
             String slotStr = o.getDeliverySlot() != null ? o.getDeliverySlot().getDisplayName() : "Standard";
-            System.out.printf("#%-9d | Cust-%-7d | " + K2636550_ConsoleTheme.BRIGHT_GREEN + "%-15s" + K2636550_ConsoleTheme.RESET + " | %-18s | %-25s | %-15s | %-19s\n",
-                    o.getId(), o.getCustomerId(), totalStr, o.getDeliveryDate(), slotStr, statusBadge, o.getCreatedAt());
+
+            String statusBadge = K2636550_ConsoleTheme.formatOrderStatus(o.getStatus().name());
+            String paddedStatus = K2636550_ConsoleTheme.padRightVisible(statusBadge, 20);
+
+            String createdAtStr = o.getCreatedAt() != null ? o.getCreatedAt() : "N/A";
+
+            System.out.printf("%-10s | %-12s | %s | %-18s | %-25s | %s | %-19s\n",
+                    orderIdStr, custIdStr, coloredPaddedTotal, dateStr, slotStr, paddedStatus, createdAtStr);
         }
     }
 
