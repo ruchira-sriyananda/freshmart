@@ -259,15 +259,16 @@ public class K2636550_AdminMenu {
             return;
         }
         System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN +
-                String.format("%-10s | %-12s | %-15s | %-15s | %-20s | %-20s | %-19s", "Order ID", "Customer ID", "Total (LKR)", "Delivery Date", "Delivery Slot", "Status", "Created At") +
+                String.format("%-10s | %-12s | %-15s | %-18s | %-25s | %-15s | %-19s", "Order ID", "Customer ID", "Total (LKR)", "Delivery Date", "Delivery Slot", "Status", "Created At") +
                 K2636550_ConsoleTheme.RESET);
-        System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + "--------------------------------------------------------------------------------------------------------------------------------------" + K2636550_ConsoleTheme.RESET);
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + "--------------------------------------------------------------------------------------------------------------------------------------------------" + K2636550_ConsoleTheme.RESET);
 
         for (K2636550_Order o : orders) {
             String statusBadge = K2636550_ConsoleTheme.formatOrderStatus(o.getStatus().name());
             String totalStr = String.format("%.2f LKR", o.getTotalAmount());
-            System.out.printf("#%-9d | Cust-%-7d | " + K2636550_ConsoleTheme.BRIGHT_GREEN + "%-15s" + K2636550_ConsoleTheme.RESET + " | %-15s | %-20s | %-20s | %-19s\n",
-                    o.getId(), o.getCustomerId(), totalStr, o.getDeliveryDate(), o.getDeliverySlot(), statusBadge, o.getCreatedAt());
+            String slotStr = o.getDeliverySlot() != null ? o.getDeliverySlot().getDisplayName() : "Standard";
+            System.out.printf("#%-9d | Cust-%-7d | " + K2636550_ConsoleTheme.BRIGHT_GREEN + "%-15s" + K2636550_ConsoleTheme.RESET + " | %-18s | %-25s | %-15s | %-19s\n",
+                    o.getId(), o.getCustomerId(), totalStr, o.getDeliveryDate(), slotStr, statusBadge, o.getCreatedAt());
         }
     }
 

@@ -115,13 +115,13 @@ public class K2636550_ConsoleTheme {
         System.out.println(dash);
         System.out.println(BOLD + "PRODUCT DETAILS" + RESET);
         System.out.println(dash);
-        System.out.printf("%-5s %-12s %-12s %-8s %-10s %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
+        System.out.printf("%-5s | %-14s | %-12s | %-10s | %10s | %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
         System.out.println(dash);
         for (K2636550_OrderItem item : items) {
             String qtyStr = String.format("%.1f %s", item.getQuantity(), item.getUnit());
-            System.out.printf("%-5d %-12s %-12s %-8s %10.2f %10.2f\n",
+            System.out.printf("%-5d | %-14s | %-12s | %-10s | %10.2f | %10.2f\n",
                     item.getProductId(),
-                    truncate(item.getProductName(), 12),
+                    truncate(item.getProductName(), 14),
                     truncate(item.getCategory(), 12),
                     qtyStr,
                     item.getUnitPrice(),
@@ -202,13 +202,13 @@ public class K2636550_ConsoleTheme {
         System.out.println();
         System.out.println(BOLD + "ITEMISED PRODUCT DETAILS" + RESET);
         System.out.println(dash);
-        System.out.printf("%-5s %-12s %-12s %-8s %-10s %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
+        System.out.printf("%-5s | %-14s | %-12s | %-10s | %10s | %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
         System.out.println(dash);
         for (K2636550_OrderItem item : items) {
             String qtyStr = String.format("%.1f %s", item.getQuantity(), item.getUnit());
-            System.out.printf("%-5d %-12s %-12s %-8s %10.2f %10.2f\n",
+            System.out.printf("%-5d | %-14s | %-12s | %-10s | %10.2f | %10.2f\n",
                     item.getProductId(),
-                    truncate(item.getProductName(), 12),
+                    truncate(item.getProductName(), 14),
                     truncate(item.getCategory(), 12),
                     qtyStr,
                     item.getUnitPrice(),

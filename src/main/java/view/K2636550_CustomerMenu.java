@@ -273,14 +273,14 @@ public class K2636550_CustomerMenu {
                 return;
             }
 
-            int tableWidth = 84;
+            int tableWidth = 98;
             String tableLine = "=".repeat(tableWidth);
             String tableThinLine = "-".repeat(tableWidth);
 
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
             System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_WHITE + K2636550_ConsoleTheme.centerText("YOUR ORDER HISTORY", tableWidth) + K2636550_ConsoleTheme.RESET);
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
-            System.out.printf(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN + "%-10s | %-18s | %-25s | %-16s | %s\n" + K2636550_ConsoleTheme.RESET,
+            System.out.printf(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN + "%-10s | %-20s | %-26s | %-16s | %s\n" + K2636550_ConsoleTheme.RESET,
                     "Order ID", "Delivery Date", "Delivery Slot", "Total Amount", "Status");
             System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + tableThinLine + K2636550_ConsoleTheme.RESET);
 
@@ -289,7 +289,7 @@ public class K2636550_CustomerMenu {
                 String totalStr = String.format("LKR %,.2f", o.getTotalAmount());
                 String slotStr = o.getDeliverySlot() != null ? o.getDeliverySlot().getDisplayName() : "Standard";
                 String dateStr = (o.getDeliveryDate() == null || o.getDeliveryDate().isEmpty()) ? "N/A" : o.getDeliveryDate();
-                System.out.printf("%-10d | %-18s | %-25s | %-16s | %s\n",
+                System.out.printf("%-10d | %-20s | %-26s | %-16s | %s\n",
                         o.getId(), dateStr, slotStr, totalStr, statusBadge);
             }
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
