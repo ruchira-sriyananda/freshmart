@@ -101,16 +101,17 @@ public class K2636550_CustomerMenu {
             }
 
             System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN +
-                    String.format("%-5s | %-20s | %-15s | %-12s | %-12s | %-10s | %-16s", "ID", "Name", "Category", "Price", "Unit", "Stock", "Status") +
+                    String.format("%-5s | %-20s | %-15s | %-12s | %-12s | %-10s | %-14s", "ID", "Name", "Category", "Price", "Unit", "Stock", "Status") +
                     K2636550_ConsoleTheme.RESET);
             System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + "------------------------------------------------------------------------------------------------------------" + K2636550_ConsoleTheme.RESET);
             for (K2636550_Product p : products) {
                 String statusBadge = K2636550_ConsoleTheme.formatStockStatus(p.getStockStatus().name());
+                String paddedStatus = K2636550_ConsoleTheme.padRightVisible(statusBadge, 14);
                 String priceStr = String.format("%.2f LKR", p.getPrice());
                 String unitStr = "per 1 " + p.getUnit();
                 String stockStr = String.format("%.1f", p.getStock());
-                System.out.printf("%-5d | %-20s | %-15s | " + K2636550_ConsoleTheme.BRIGHT_GREEN + "%-12s" + K2636550_ConsoleTheme.RESET + " | %-12s | %-10s | %s\n",
-                        p.getId(), p.getName(), p.getCategory(), priceStr, unitStr, stockStr, statusBadge);
+                System.out.printf("%-5d | %-20s | %-15s | %-12s | %-12s | %-10s | %s\n",
+                        p.getId(), p.getName(), p.getCategory(), priceStr, unitStr, stockStr, paddedStatus);
             }
 
             System.out.println("\n" + K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_YELLOW + "[CART] Shopping Cart Items: " + cart.size() + K2636550_ConsoleTheme.RESET);
@@ -279,7 +280,7 @@ public class K2636550_CustomerMenu {
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
             System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_WHITE + K2636550_ConsoleTheme.centerText("YOUR ORDER HISTORY", tableWidth) + K2636550_ConsoleTheme.RESET);
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
-            System.out.printf(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN + "%-10s %-18s %-25s %-16s %s\n" + K2636550_ConsoleTheme.RESET,
+            System.out.printf(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN + "%-10s | %-18s | %-25s | %-16s | %s\n" + K2636550_ConsoleTheme.RESET,
                     "Order ID", "Delivery Date", "Delivery Slot", "Total Amount", "Status");
             System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + tableThinLine + K2636550_ConsoleTheme.RESET);
 
@@ -287,8 +288,9 @@ public class K2636550_CustomerMenu {
                 String statusBadge = K2636550_ConsoleTheme.formatOrderStatus(o.getStatus().name());
                 String totalStr = String.format("LKR %,.2f", o.getTotalAmount());
                 String slotStr = o.getDeliverySlot() != null ? o.getDeliverySlot().getDisplayName() : "Standard";
-                System.out.printf("%-10d %-18s %-25s %-16s %s\n",
-                        o.getId(), o.getDeliveryDate(), slotStr, totalStr, statusBadge);
+                String dateStr = (o.getDeliveryDate() == null || o.getDeliveryDate().isEmpty()) ? "N/A" : o.getDeliveryDate();
+                System.out.printf("%-10d | %-18s | %-25s | %-16s | %s\n",
+                        o.getId(), dateStr, slotStr, totalStr, statusBadge);
             }
             System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
 

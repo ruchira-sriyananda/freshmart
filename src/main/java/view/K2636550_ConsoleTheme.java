@@ -309,6 +309,23 @@ public class K2636550_ConsoleTheme {
         };
     }
 
+    // Strips ANSI escape sequences to compute true visible string length
+    public static String stripAnsi(String text) {
+        if (text == null) return "";
+        return text.replaceAll("\u001B\\[[;\\d]*m", "");
+    }
+
+    // ANSI-aware right padding for table formatting with colored status badges
+    public static String padRightVisible(String text, int width) {
+        if (text == null) text = "";
+        String visible = stripAnsi(text);
+        int visibleLength = visible.length();
+        if (visibleLength >= width) {
+            return text;
+        }
+        return text + " ".repeat(width - visibleLength);
+    }
+
     private static String padRight(String text, int width) {
         if (text == null) text = "";
         if (text.length() >= width) return text.substring(0, width);
