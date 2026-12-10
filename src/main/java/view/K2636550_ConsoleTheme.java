@@ -115,14 +115,14 @@ public class K2636550_ConsoleTheme {
         System.out.println(dash);
         System.out.println(BOLD + "PRODUCT DETAILS" + RESET);
         System.out.println(dash);
-        System.out.printf("%-5s | %-14s | %-12s | %-10s | %10s | %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
+        System.out.printf("%-3s | %-13s | %-10s | %-8s | %7s | %8s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
         System.out.println(dash);
         for (K2636550_OrderItem item : items) {
             String qtyStr = String.format("%.1f %s", item.getQuantity(), item.getUnit());
-            System.out.printf("%-5d | %-14s | %-12s | %-10s | %10.2f | %10.2f\n",
+            System.out.printf("%-3d | %-13s | %-10s | %-8s | %7.2f | %8.2f\n",
                     item.getProductId(),
-                    truncate(item.getProductName(), 14),
-                    truncate(item.getCategory(), 12),
+                    truncate(item.getProductName(), 13),
+                    truncate(item.getCategory(), 10),
                     qtyStr,
                     item.getUnitPrice(),
                     item.getSubtotal());
@@ -153,8 +153,9 @@ public class K2636550_ConsoleTheme {
             System.out.println(BOLD + "CATEGORY-SPECIFIC FINANCIAL BREAKDOWN" + RESET);
             System.out.println(dash);
             for (K2636550_BillingService.CategoryDetail cd : report.getCategoryDetails()) {
-                System.out.printf("Category: %s | Subtotal: LKR %.2f | Discount: LKR %.2f | Delivery: LKR %.2f | Tax: LKR %.2f\n",
-                        cd.getCategory(), cd.getSubtotal(), cd.getDiscountAmount(), cd.getDeliveryFee(), cd.getTaxAmount());
+                System.out.printf("Category : %s\n", cd.getCategory());
+                System.out.printf("  Subtotal : LKR %9.2f | Discount : LKR %9.2f\n", cd.getSubtotal(), cd.getDiscountAmount());
+                System.out.printf("  Delivery : LKR %9.2f | Tax      : LKR %9.2f\n", cd.getDeliveryFee(), cd.getTaxAmount());
             }
             System.out.println(dash);
         }
@@ -202,14 +203,14 @@ public class K2636550_ConsoleTheme {
         System.out.println();
         System.out.println(BOLD + "ITEMISED PRODUCT DETAILS" + RESET);
         System.out.println(dash);
-        System.out.printf("%-5s | %-14s | %-12s | %-10s | %10s | %10s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
+        System.out.printf("%-3s | %-13s | %-10s | %-8s | %7s | %8s\n", "ID", "Product", "Category", "Qty", "Price", "Subtotal");
         System.out.println(dash);
         for (K2636550_OrderItem item : items) {
             String qtyStr = String.format("%.1f %s", item.getQuantity(), item.getUnit());
-            System.out.printf("%-5d | %-14s | %-12s | %-10s | %10.2f | %10.2f\n",
+            System.out.printf("%-3d | %-13s | %-10s | %-8s | %7.2f | %8.2f\n",
                     item.getProductId(),
-                    truncate(item.getProductName(), 14),
-                    truncate(item.getCategory(), 12),
+                    truncate(item.getProductName(), 13),
+                    truncate(item.getCategory(), 10),
                     qtyStr,
                     item.getUnitPrice(),
                     item.getSubtotal());
