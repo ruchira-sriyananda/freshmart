@@ -112,7 +112,7 @@ public class K2636550_OrderService {
     public boolean cancelOrder(int customerId, int orderId) {
         Optional<K2636550_Order> orderOpt = orderRepository.findById(orderId);
         if (orderOpt.isEmpty()) {
-            return false;
+            throw new IllegalStateException("Order #" + orderId + " not found.");
         }
 
         K2636550_Order order = orderOpt.get();
@@ -124,7 +124,11 @@ public class K2636550_OrderService {
 
         // Only PLACED orders can be cancelled
         if (order.getStatus() != K2636550_OrderStatus.PLACED) {
-            return false;
+            if (order.getStatus() == K2636550_OrderStatus.CANCELLED) {
+                throw new IllegalStateException("Order #" + orderId + " is already cancelled.");
+            } else {
+                throw new IllegalStateException("Failed to cancel Order #" + orderId + ". Order may already be out for delivery or delivered.");
+            }
         }
 
         // Execute atomic database transaction

@@ -349,7 +349,7 @@ public class K2636550_CustomerMenu {
 
                 int detailChoice;
                 try {
-                    detailChoice = K2636550_InputValidator.getValidInt(scanner, ">> Enter your choice: ");
+                    detailChoice = K2636550_InputValidator.getValidInt(scanner, "Enter your choice: ");
                 } catch (K2636550_BackException e) {
                     break;
                 }
@@ -418,9 +418,39 @@ public class K2636550_CustomerMenu {
 
     // Prompts customer to cancel an order in PLACED status
     private void cancelOrder() {
-        viewMyOrders();
         K2636550_ConsoleTheme.printSectionHeader("CANCEL ORDER");
-        int orderId = K2636550_InputValidator.getValidInt(scanner, "Enter Order ID to cancel: ");
+        List<K2636550_Order> orders = orderService.getOrdersByCustomer(customer.getId());
+        if (orders.isEmpty()) {
+            K2636550_ConsoleTheme.printInfo("You have no past or current orders.");
+            return;
+        }
+
+        int tableWidth = 98;
+        String tableLine = "=".repeat(tableWidth);
+        String tableThinLine = "-".repeat(tableWidth);
+
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
+        System.out.println(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_WHITE + K2636550_ConsoleTheme.centerText("YOUR ORDER HISTORY", tableWidth) + K2636550_ConsoleTheme.RESET);
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
+        System.out.printf(K2636550_ConsoleTheme.BOLD + K2636550_ConsoleTheme.BRIGHT_CYAN + "%-10s | %-20s | %-26s | %-16s | %s\n" + K2636550_ConsoleTheme.RESET,
+                "Order ID", "Delivery Date", "Delivery Slot", "Total Amount", "Status");
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_BLACK + tableThinLine + K2636550_ConsoleTheme.RESET);
+
+        for (K2636550_Order o : orders) {
+            String statusBadge = K2636550_ConsoleTheme.formatOrderStatus(o.getStatus().name());
+            String totalStr = String.format("LKR %,.2f", o.getTotalAmount());
+            String slotStr = o.getDeliverySlot() != null ? o.getDeliverySlot().getDisplayName() : "Standard";
+            String dateStr = (o.getDeliveryDate() == null || o.getDeliveryDate().isEmpty()) ? "N/A" : o.getDeliveryDate();
+            System.out.printf("%-10d | %-20s | %-26s | %-16s | %s\n",
+                    o.getId(), dateStr, slotStr, totalStr, statusBadge);
+        }
+        System.out.println(K2636550_ConsoleTheme.BRIGHT_GREEN + tableLine + K2636550_ConsoleTheme.RESET);
+
+        int orderId = K2636550_InputValidator.getValidInt(scanner, "Enter Order ID to cancel (0 to return): ");
+        if (orderId == 0) {
+            return;
+        }
+
         try {
             boolean success = orderService.cancelOrder(customer.getId(), orderId);
             if (success) {
@@ -430,6 +460,8 @@ public class K2636550_CustomerMenu {
             }
         } catch (SecurityException e) {
             K2636550_ConsoleTheme.printError("Security Error: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            K2636550_ConsoleTheme.printError(e.getMessage());
         }
     }
 
@@ -629,7 +661,7 @@ public class K2636550_CustomerMenu {
         K2636550_ConsoleTheme.printInfo("Tip: Press Enter to keep the current value for any field.");
 
         String newUsername = promptOptionalUsername(scanner, "New Username", customer.getUsername());
-        String newPassword = promptOptionalUpdate(scanner, "New Password", customer.getPassword());
+        String newPassword = promptOptionalPassword(scanner, customer.getPassword());
         String newName = promptOptionalUpdate(scanner, "New Full Name", customer.getName());
         String newEmail = promptOptionalEmail(scanner, "New Email", customer.getEmail());
         String newPhone = promptOptionalPhone(scanner, "New Phone", customer.getPhone());
@@ -647,6 +679,15 @@ public class K2636550_CustomerMenu {
         } else {
             K2636550_ConsoleTheme.printError("Failed to update profile. Username may already be in use.");
         }
+    }
+
+    private String promptOptionalPassword(Scanner scanner, String currentPassword) {
+        System.out.print(K2636550_ConsoleTheme.formatPrompt("New Password (leave blank to keep current): "));
+        String val = scanner.nextLine().trim();
+        if (val.equalsIgnoreCase("back")) {
+            throw new K2636550_BackException();
+        }
+        return val.isEmpty() ? currentPassword : val;
     }
 
     private String promptOptionalUpdate(Scanner scanner, String fieldLabel, String currentValue) {

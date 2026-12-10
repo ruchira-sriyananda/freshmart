@@ -317,7 +317,7 @@ public class K2636550_AdminMenu {
         K2636550_ConsoleTheme.printInfo("Tip: Press Enter to keep the current value for any field.");
 
         String newUsername = promptOptionalUsername(scanner, "New Username", admin.getUsername());
-        String newPassword = promptOptionalUpdate(scanner, "New Password", admin.getPassword());
+        String newPassword = promptOptionalPassword(scanner, admin.getPassword());
         String newName = promptOptionalUpdate(scanner, "New Full Name", admin.getName());
         String newEmail = promptOptionalEmail(scanner, "New Email", admin.getEmail());
         String newPhone = promptOptionalPhone(scanner, "New Phone", admin.getPhone());
@@ -333,6 +333,15 @@ public class K2636550_AdminMenu {
         } else {
             K2636550_ConsoleTheme.printError("Failed to update profile. Username may already be in use.");
         }
+    }
+
+    private String promptOptionalPassword(Scanner scanner, String currentPassword) {
+        System.out.print(K2636550_ConsoleTheme.formatPrompt("New Password (leave blank to keep current): "));
+        String val = scanner.nextLine().trim();
+        if (val.equalsIgnoreCase("back")) {
+            throw new K2636550_BackException();
+        }
+        return val.isEmpty() ? currentPassword : val;
     }
 
     private String promptOptionalUpdate(Scanner scanner, String fieldLabel, String currentValue) {
