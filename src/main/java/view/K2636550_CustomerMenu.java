@@ -77,17 +77,18 @@ public class K2636550_CustomerMenu {
         while (true) {
             K2636550_ConsoleTheme.printSectionHeader("BROWSE & SEARCH PRODUCTS");
             System.out.println("View Mode: [1] All Products | [2] Filter by Category | [3] Search by Name or ID");
-            int mode = K2636550_InputValidator.getValidInt(scanner, "Select option (1-3): ");
+            int mode = K2636550_InputValidator.getValidIntRange(scanner, "Select option (1-3): ", 1, 3);
 
             List<K2636550_Product> products = allProducts;
             if (mode == 2) {
                 System.out.println("Categories: [1] VEGETABLES | [2] FRUITS | [3] DAIRY | [4] HOUSEHOLD");
-                int catChoice = K2636550_InputValidator.getValidInt(scanner, "Select Category (1-4): ");
+                int catChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select Category (1-4): ", 1, 4);
                 K2636550_ProductCategory targetCat = switch (catChoice) {
                     case 1 -> K2636550_ProductCategory.VEGETABLES;
                     case 2 -> K2636550_ProductCategory.FRUITS;
                     case 3 -> K2636550_ProductCategory.DAIRY;
-                    default -> K2636550_ProductCategory.HOUSEHOLD;
+                    case 4 -> K2636550_ProductCategory.HOUSEHOLD;
+                    default -> throw new IllegalStateException("Unexpected category: " + catChoice);
                 };
                 products = allProducts.stream().filter(p -> p.getCategory() == targetCat).toList();
             } else if (mode == 3) {
@@ -119,7 +120,7 @@ public class K2636550_CustomerMenu {
             K2636550_ConsoleTheme.printOption(2, "Checkout & Place Order");
             K2636550_ConsoleTheme.printOption(3, "Return to Customer Menu");
 
-            int choice = K2636550_InputValidator.getValidInt(scanner, "Enter choice: ");
+            int choice = K2636550_InputValidator.getValidIntRange(scanner, "Enter choice: ", 1, 3);
             if (choice == 1) {
                 int prodId = K2636550_InputValidator.getValidInt(scanner, "Enter Product ID: ");
                 Optional<K2636550_Product> prodOpt = productService.getProductById(prodId);
@@ -166,11 +167,12 @@ public class K2636550_CustomerMenu {
                 K2636550_ConsoleTheme.printOption(1, "08:00 AM - 12:00 PM (MORNING)");
                 K2636550_ConsoleTheme.printOption(2, "12:00 PM - 04:00 PM (AFTERNOON)");
                 K2636550_ConsoleTheme.printOption(3, "04:00 PM - 08:00 PM (EVENING)");
-                int slotChoice = K2636550_InputValidator.getValidInt(scanner, "Select slot (1-3): ");
+                int slotChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select slot (1-3): ", 1, 3);
                 K2636550_DeliveryTimeSlot slot = switch (slotChoice) {
                     case 1 -> K2636550_DeliveryTimeSlot.MORNING_8_12;
                     case 2 -> K2636550_DeliveryTimeSlot.AFTERNOON_12_4;
-                    default -> K2636550_DeliveryTimeSlot.EVENING_4_8;
+                    case 3 -> K2636550_DeliveryTimeSlot.EVENING_4_8;
+                    default -> throw new IllegalStateException("Unexpected slot: " + slotChoice);
                 };
 
                 Map<Integer, K2636550_ProductCategory> categoryMap = new HashMap<>();
@@ -191,7 +193,7 @@ public class K2636550_CustomerMenu {
                     K2636550_ConsoleTheme.printOption(2, "Cancel Checkout");
                     System.out.println(K2636550_ConsoleTheme.BRIGHT_CYAN + "=".repeat(68) + K2636550_ConsoleTheme.RESET);
 
-                    int valChoice = K2636550_InputValidator.getValidInt(scanner, "Enter choice (1-2): ");
+                    int valChoice = K2636550_InputValidator.getValidIntRange(scanner, "Enter choice (1-2): ", 1, 2);
                     if (valChoice == 1) {
                         K2636550_ConsoleTheme.printInfo("Returning to shopping cart...");
                         continue;
@@ -217,7 +219,7 @@ public class K2636550_CustomerMenu {
                 K2636550_ConsoleTheme.printOption(2, "Return to Shopping Cart");
                 K2636550_ConsoleTheme.printOption(3, "Cancel Checkout");
 
-                int checkoutChoice = K2636550_InputValidator.getValidInt(scanner, "Enter your choice: ");
+                int checkoutChoice = K2636550_InputValidator.getValidIntRange(scanner, "Enter your choice: ", 1, 3);
                 if (checkoutChoice == 1) {
                     try {
                         int orderId = orderService.placeOrder(customer.getId(), cart, deliveryDate, slot);

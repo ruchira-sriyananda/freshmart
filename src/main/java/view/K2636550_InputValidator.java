@@ -34,6 +34,17 @@ public class K2636550_InputValidator {
         }
     }
 
+    // Reads and validates integer input within a specified range [min, max].
+    public static int getValidIntRange(Scanner scanner, String prompt, int min, int max) {
+        while (true) {
+            int val = getValidInt(scanner, prompt);
+            if (val >= min && val <= max) {
+                return val;
+            }
+            K2636550_ConsoleTheme.printError(String.format("Invalid choice. Please select an option between %d and %d.", min, max));
+        }
+    }
+
     // Reads and validates double/decimal input, checking for empty entries, valid numeric parsing, and intercepts 'back' commands.
     public static double getValidDouble(Scanner scanner, String prompt) {
         while (true) {

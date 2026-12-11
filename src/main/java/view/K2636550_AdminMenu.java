@@ -72,7 +72,7 @@ public class K2636550_AdminMenu {
     private void viewProducts() {
         K2636550_ConsoleTheme.printSectionHeader("INVENTORY PRODUCTS");
         System.out.println("Filter View: [1] All Products | [2] Vegetables | [3] Fruits | [4] Dairy | [5] Household");
-        int filterChoice = K2636550_InputValidator.getValidInt(scanner, "Select filter (1-5): ");
+        int filterChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select filter (1-5): ", 1, 5);
 
         List<K2636550_Product> products = productService.getAllProducts();
         if (filterChoice >= 2 && filterChoice <= 5) {
@@ -80,7 +80,8 @@ public class K2636550_AdminMenu {
                 case 2 -> K2636550_ProductCategory.VEGETABLES;
                 case 3 -> K2636550_ProductCategory.FRUITS;
                 case 4 -> K2636550_ProductCategory.DAIRY;
-                default -> K2636550_ProductCategory.HOUSEHOLD;
+                case 5 -> K2636550_ProductCategory.HOUSEHOLD;
+                default -> throw new IllegalStateException("Unexpected filter: " + filterChoice);
             };
             products = products.stream().filter(p -> p.getCategory() == targetCat).toList();
         }
@@ -109,12 +110,13 @@ public class K2636550_AdminMenu {
         String name = K2636550_InputValidator.getValidString(scanner, "Product Name: ");
         System.out.println(K2636550_ConsoleTheme.BRIGHT_CYAN + "Categories:" + K2636550_ConsoleTheme.RESET +
                 " [1] VEGETABLES | [2] FRUITS | [3] DAIRY | [4] HOUSEHOLD");
-        int catChoice = K2636550_InputValidator.getValidInt(scanner, "Select Category (1-4): ");
+        int catChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select Category (1-4): ", 1, 4);
         K2636550_ProductCategory category = switch (catChoice) {
             case 1 -> K2636550_ProductCategory.VEGETABLES;
             case 2 -> K2636550_ProductCategory.FRUITS;
             case 3 -> K2636550_ProductCategory.DAIRY;
-            default -> K2636550_ProductCategory.HOUSEHOLD;
+            case 4 -> K2636550_ProductCategory.HOUSEHOLD;
+            default -> throw new IllegalStateException("Unexpected category: " + catChoice);
         };
 
         double price = K2636550_InputValidator.getValidPositiveDouble(scanner, "Price per Unit (LKR): ");
@@ -122,14 +124,15 @@ public class K2636550_AdminMenu {
 
         System.out.println(K2636550_ConsoleTheme.BRIGHT_CYAN + "Units:" + K2636550_ConsoleTheme.RESET +
                 " [1] kg | [2] g | [3] l | [4] ml | [5] pieces | [6] pack");
-        int unitChoice = K2636550_InputValidator.getValidInt(scanner, "Select Unit (1-6): ");
+        int unitChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select Unit (1-6): ", 1, 6);
         String unit = switch (unitChoice) {
             case 1 -> "kg";
             case 2 -> "g";
             case 3 -> "l";
             case 4 -> "ml";
             case 5 -> "pieces";
-            default -> "pack";
+            case 6 -> "pack";
+            default -> throw new IllegalStateException("Unexpected unit: " + unitChoice);
         };
 
         boolean success = productService.addProduct(name, category, price, stock, unit);
@@ -290,12 +293,13 @@ public class K2636550_AdminMenu {
         int orderId = K2636550_InputValidator.getValidInt(scanner, "Enter Order ID: ");
         System.out.println(K2636550_ConsoleTheme.BRIGHT_CYAN + "Statuses:" + K2636550_ConsoleTheme.RESET +
                 " [1] PLACED | [2] OUT_FOR_DELIVERY | [3] DELIVERED | [4] CANCELLED");
-        int statusChoice = K2636550_InputValidator.getValidInt(scanner, "Select new status (1-4): ");
+        int statusChoice = K2636550_InputValidator.getValidIntRange(scanner, "Select new status (1-4): ", 1, 4);
         K2636550_OrderStatus status = switch (statusChoice) {
             case 1 -> K2636550_OrderStatus.PLACED;
             case 2 -> K2636550_OrderStatus.OUT_FOR_DELIVERY;
             case 3 -> K2636550_OrderStatus.DELIVERED;
-            default -> K2636550_OrderStatus.CANCELLED;
+            case 4 -> K2636550_OrderStatus.CANCELLED;
+            default -> throw new IllegalStateException("Unexpected status: " + statusChoice);
         };
 
         boolean success = orderService.updateOrderStatusByAdmin(orderId, status);

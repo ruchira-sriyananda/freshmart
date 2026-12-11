@@ -16,6 +16,7 @@ public class K2636550_TaxDecorator extends K2636550_BillDecorator {
 
     @Override
     public String getDescription() {
-        return wrappee.getDescription() + "\nApplicable Taxes: +" + String.format("%.2f LKR", taxAmount);
+        return wrappee.getDescription() + "\nApplicable Taxes: +" + 
+                String.format("%.2f LKR", taxAmount);
     }
 }
