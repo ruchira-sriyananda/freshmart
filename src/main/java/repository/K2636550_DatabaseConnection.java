@@ -188,11 +188,14 @@ public class K2636550_DatabaseConnection {
             try { stmt.execute("UPDATE orders SET delivery_slot = 'AFTERNOON_12_4' WHERE delivery_slot LIKE '%Afternoon%'"); } catch (SQLException ignored) {}
             try { stmt.execute("UPDATE orders SET delivery_slot = 'EVENING_4_8' WHERE delivery_slot LIKE '%Evening%'"); } catch (SQLException ignored) {}
 
+            // Fix any delivery dates stored with timestamp portion (strip time part)
+            try { stmt.execute("UPDATE orders SET delivery_date = SUBSTR(delivery_date, 1, 10) WHERE delivery_date LIKE '% %'"); } catch (SQLException ignored) {}
+
             // Seed 7 days of active user activity for Saman (2), Nimal (3), and Priya (4)
             try (ResultSet ordCheck = stmt.executeQuery("SELECT COUNT(*) FROM orders WHERE id >= 1002")) {
                 if (ordCheck.next() && ordCheck.getInt(1) == 0) {
                     // Order 1002 (7 days ago - Delivered - Saman)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1002, 2, 4850.00, datetime('now', '-7 days'), 'MORNING_8_12', 'DELIVERED', datetime('now', '-7 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1002, 2, 4850.00, date('now', '-7 days'), 'MORNING_8_12', 'DELIVERED', datetime('now', '-7 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1002, 1, 'Red Onions', 'VEGETABLES', 350.00, 5.0, 'kg')," +
                             "(1002, 2, 'Carrots', 'VEGETABLES', 220.00, 5.0, 'kg')," +
@@ -201,7 +204,7 @@ public class K2636550_DatabaseConnection {
                             "(1002, 'Saman Perera', '923456789V', '0712345678', 'saman@gmail.com', 'No 12, Main Street, Colombo 01', '7 days ago', 'Product total: 5,000.00\nDiscount: -250.00\nDelivery fee: 300.00\nTax: 400.00\nFinal Payable: 4,850.00', 4850.00, datetime('now', '-7 days'))");
 
                     // Order 1003 (6 days ago - Delivered - Nimal)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1003, 3, 3420.00, datetime('now', '-6 days'), 'AFTERNOON_12_4', 'DELIVERED', datetime('now', '-6 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1003, 3, 3420.00, date('now', '-6 days'), 'AFTERNOON_12_4', 'DELIVERED', datetime('now', '-6 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1003, 3, 'Beans', 'VEGETABLES', 280.00, 4.0, 'kg')," +
                             "(1003, 6, 'Fresh Milk (1L)', 'DAIRY', 380.00, 3.0, 'l')," +
@@ -210,7 +213,7 @@ public class K2636550_DatabaseConnection {
                             "(1003, 'Nimal Silva', '851234568V', '0779876543', 'nimal@gmail.com', '45/B, Temple Road, Kandy', '6 days ago', 'Product total: 3,540.00\nDiscount: -170.00\nDelivery fee: 300.00\nTax: 350.00\nFinal Payable: 3,420.00', 3420.00, datetime('now', '-6 days'))");
 
                     // Order 1004 (5 days ago - Delivered - Priya)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1004, 4, 5100.00, datetime('now', '-5 days'), 'EVENING_4_8', 'DELIVERED', datetime('now', '-5 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1004, 4, 5100.00, date('now', '-5 days'), 'EVENING_4_8', 'DELIVERED', datetime('now', '-5 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1004, 9, 'Coconut Oil (1L)', 'HOUSEHOLD', 750.00, 3.0, 'l')," +
                             "(1004, 11, 'Red Lentil (Parippu)', 'HOUSEHOLD', 320.00, 5.0, 'kg')," +
@@ -219,7 +222,7 @@ public class K2636550_DatabaseConnection {
                             "(1004, 'Priya Jayasinghe', '953456789V', '0701122334', 'priya@gmail.com', '88, Galle Road, Galle', '5 days ago', 'Product total: 5,250.00\nDiscount: -260.00\nDelivery fee: 300.00\nTax: 410.00\nFinal Payable: 5,100.00', 5100.00, datetime('now', '-5 days'))");
 
                     // Order 1005 (4 days ago - Delivered - Saman)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1005, 2, 2150.00, datetime('now', '-4 days'), 'MORNING_8_12', 'DELIVERED', datetime('now', '-4 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1005, 2, 2150.00, date('now', '-4 days'), 'MORNING_8_12', 'DELIVERED', datetime('now', '-4 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1005, 5, 'Papaw', 'FRUITS', 200.00, 3.0, 'kg')," +
                             "(1005, 7, 'Curd (Pot)', 'DAIRY', 250.00, 4.0, 'pack')");
@@ -227,7 +230,7 @@ public class K2636550_DatabaseConnection {
                             "(1005, 'Saman Perera', '923456789V', '0712345678', 'saman@gmail.com', 'No 12, Main Street, Colombo 01', '4 days ago', 'Product total: 1,600.00\nDiscount: -80.00\nDelivery fee: 300.00\nTax: 330.00\nFinal Payable: 2,150.00', 2150.00, datetime('now', '-4 days'))");
 
                     // Order 1006 (3 days ago - Out for Delivery - Nimal)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1006, 3, 6200.00, datetime('now', '-3 days'), 'AFTERNOON_12_4', 'OUT_FOR_DELIVERY', datetime('now', '-3 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1006, 3, 6200.00, date('now', '-3 days'), 'AFTERNOON_12_4', 'OUT_FOR_DELIVERY', datetime('now', '-3 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1006, 2, 'Carrots', 'VEGETABLES', 220.00, 10.0, 'kg')," +
                             "(1006, 1, 'Red Onions', 'VEGETABLES', 350.00, 10.0, 'kg')");
@@ -235,7 +238,7 @@ public class K2636550_DatabaseConnection {
                             "(1006, 'Nimal Silva', '851234568V', '0779876543', 'nimal@gmail.com', '45/B, Temple Road, Kandy', '3 days ago', 'Product total: 5,700.00\nDiscount: -285.00\nDelivery fee: 300.00\nTax: 485.00\nFinal Payable: 6,200.00', 6200.00, datetime('now', '-3 days'))");
 
                     // Order 1007 (2 days ago - Placed - Priya)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1007, 4, 3850.00, datetime('now', '-2 days'), 'EVENING_4_8', 'PLACED', datetime('now', '-2 days'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1007, 4, 3850.00, date('now', '-2 days'), 'EVENING_4_8', 'PLACED', datetime('now', '-2 days'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1007, 6, 'Fresh Milk (1L)', 'DAIRY', 380.00, 5.0, 'l')," +
                             "(1007, 4, 'Banana (Ambul)', 'FRUITS', 180.00, 5.0, 'kg')");
@@ -243,7 +246,7 @@ public class K2636550_DatabaseConnection {
                             "(1007, 'Priya Jayasinghe', '953456789V', '0701122334', 'priya@gmail.com', '88, Galle Road, Galle', '2 days ago', 'Product total: 2,800.00\nDiscount: -140.00\nDelivery fee: 300.00\nTax: 290.00\nFinal Payable: 3,850.00', 3850.00, datetime('now', '-2 days'))");
 
                     // Order 1008 (Yesterday - Placed - Saman)
-                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1008, 2, 4500.00, datetime('now', '-1 day'), 'MORNING_8_12', 'PLACED', datetime('now', '-1 day'))");
+                    stmt.execute("INSERT INTO orders (id, customer_id, total_amount, delivery_date, delivery_slot, status, created_at) VALUES (1008, 2, 4500.00, date('now', '-1 day'), 'MORNING_8_12', 'PLACED', datetime('now', '-1 day'))");
                     stmt.execute("INSERT INTO order_items (order_id, product_id, product_name, category, unit_price, quantity, unit) VALUES " +
                             "(1008, 8, 'White Rice (Samba)', 'HOUSEHOLD', 230.00, 10.0, 'kg')," +
                             "(1008, 11, 'Red Lentil (Parippu)', 'HOUSEHOLD', 320.00, 5.0, 'kg')");
